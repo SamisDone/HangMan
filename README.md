@@ -1,61 +1,68 @@
-# 🎯 Interactive Hangman Game
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/media/banner-light.svg">
+    <img alt="HangMan. Guess the word before the figure is drawn." src="docs/media/banner-light.svg" width="880">
+  </picture>
+</p>
 
-A modern, interactive hangman game built with HTML, CSS, and JavaScript. Features a beautiful UI, smooth animations, and engaging gameplay.
+<p align="center">
+  Hangman in the browser, with nearly 700 words across 25 categories, a figure drawn one stroke per wrong guess, and a win/loss count that survives a refresh. Plain HTML, CSS and JavaScript, no build step.
+</p>
 
-## 🎮 Features
+<p align="center">
+  <a href="https://hangman-sam.netlify.app/"><strong>Play HangMan</strong></a> ·
+  <a href="#run-it-locally">Run it locally</a>
+</p>
 
-- **Visual Hangman Drawing**: Watch the hangman being drawn piece by piece as you make wrong guesses
-- **Interactive Keyboard**: Click on letters or use your physical keyboard to make guesses
-- **Word Categories**: Programming and technology-themed words
-- **Score Tracking**: Persistent win/loss counter saved in local storage
-- **Hint System**: Get help when you're stuck
-- **Responsive Design**: Works perfectly on desktop, tablet, and mobile devices
-- **Modern UI**: Beautiful gradient background, smooth animations, and clean design
-- **Game Over Modal**: Elegant end-game screen with results
+<p align="center">
+  <img alt="HTML, CSS and JavaScript" src="https://img.shields.io/badge/HTML%20%C2%B7%20CSS%20%C2%B7%20JS-no%20dependencies-15181c?style=flat-square">
+  <img alt="697 words" src="https://img.shields.io/badge/words-697-15181c?style=flat-square">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-15181c?style=flat-square"></a>
+</p>
 
-## 🚀 How to Play
+<p align="center">
+  <img alt="A game in progress. The gallows and most of the figure are drawn, the word shows O, E and A in place, the message reads: Wrong! The letter R is not in the word. Lives remaining: 1. Below is an on-screen keyboard with used letters marked green or red." src="docs/media/hangman.webp" width="880">
+</p>
 
-1. **Open the Game**
-2. **Start Guessing**: Click on letters or type on your keyboard to guess letters
-3. **Watch the Hangman**: The hangman drawing appears progressively with each wrong guess
-4. **Win or Lose**: 
-   - Win by guessing all letters in the word before the hangman is complete
-   - Lose if the hangman is fully drawn (6 wrong guesses)
-5. **Use Hints**: Click the "Hint" button if you need help
-6. **Track Progress**: Your wins and losses are automatically saved
+## How to play
 
-## 🎯 Game Rules
+A random word is picked and shown as blank tiles. Guess one letter at a time, either by clicking the on-screen keyboard or by typing on your own keyboard.
 
-- You have **6 lives** (wrong guesses) before the game ends
-- Correct guesses reveal all instances of that letter in the word
-- Wrong guesses add a body part to the hangman
-- You can't guess the same letter twice
-- The game automatically detects when you've won or lost
+- A correct letter fills in every tile where it appears and turns its key green.
+- A wrong letter costs one of your six lives, turns its key red, and adds a stroke to the figure: head, body, arms and legs.
+- Fill in the whole word to win. Lose all six lives and the word is revealed.
 
-## 🛠️ Technical Features
+**Hint** reveals one letter of the word for you. **New game** picks a new word.
 
-- **Canvas Drawing**: Smooth hangman illustrations using HTML5 Canvas
-- **Local Storage**: Persistent score tracking across browser sessions
-- **Event Handling**: Both mouse clicks and keyboard input supported
-- **CSS Grid & Flexbox**: Modern layout techniques for responsive design
-- **CSS Animations**: Smooth transitions and hover effects
-- **ES6 Classes**: Clean, object-oriented JavaScript code
+## The words
 
-## 📱 Responsive Design
+There are 697 unique words in 25 categories, including animals, food, countries and cities, sports, films, nature, technology, professions, music, space and a set of "random fun words" such as *petrichor* and *serendipity*. Multi-word names are written as one word, for example `NEWYORK` and `STARWARS`.
 
-The game adapts to different screen sizes:
-- **Desktop**: Full layout with side-by-side hangman and game controls
-- **Tablet**: Optimized spacing and touch-friendly buttons
-- **Mobile**: Single-column layout with larger touch targets
+To add your own, edit the `this.words` array at the top of [`script.js`](script.js).
 
+## Scores
 
+Wins and losses are kept in your browser's `localStorage` (`hangmanWins` and `hangmanLosses`), so they stay after a refresh. Nothing is sent anywhere.
 
-## 📁 File Structure
+## Run it locally
 
+There is nothing to install. Clone the repository and open `index.html` in a browser:
+
+```sh
+git clone https://github.com/SamisDone/HangMan.git
+cd HangMan
+start index.html        # Windows; use open on macOS or xdg-open on Linux
 ```
-HangMan/
-├── index.html      # Main HTML structure
-├── styles.css      # All styling and responsive design
-├── script.js       # Game logic and functionality
-└── README.md       # This file
-```
+
+## Files
+
+| File | What it holds |
+|---|---|
+| [`index.html`](index.html) | The page: canvas, word tiles, keyboard and the game-over dialog |
+| [`styles.css`](styles.css) | Layout and the responsive design |
+| [`script.js`](script.js) | The `HangmanGame` class: word list, guessing, canvas drawing, hints and scores |
+
+## License
+
+[MIT](LICENSE)
